@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legendary Figure Vocabulary Wheel - 10th Grade Unit 3</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:radial-gradient(circle,#0b1220,#020409);
+  color:white;
+}
+h1{text-align:center;margin:10px}
+
+/* TAKIM AYARLARI PANELİ */
+.team-setup {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 20px;
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 25px rgba(255,215,0,0.5);
+}
+
+.team-setup h2 {
+  text-align: center;
+  color: #ffd700;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+.setup-control {
+  margin-bottom: 20px;
+}
+
+.setup-control label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #74b9ff;
+}
+
+.setup-control input, .setup-control select {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #0984e3;
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.setup-control input:focus, .setup-control select:focus {
+  outline: none;
+  border-color: #00cec9;
+  box-shadow: 0 0 10px rgba(0,206,201,0.5);
+}
+
+.team-inputs {
+  margin-top: 20px;
+}
+
+.team-input {
+  margin-bottom: 15px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.team-input label {
+  display: block;
+  margin-bottom: 5px;
+  color: #e17055;
+  font-weight: bold;
+}
+
+.start-game-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(145deg, #00b894, #00cec9);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: all 0.3s;
+  border: 3px solid #ffd700;
+}
+
+.start-game-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(0,206,201,0.7);
+}
+
+.start-game-btn:active {
+  transform: scale(0.98);
+}
+
+/* ANA OYUN ALANI - GİZLİ BAŞLANGIÇ */
+.main{display:none;flex-wrap:wrap;gap:15px;padding:15px}
+.game{flex:2;min-width:300px}
+.score{flex:1;min-width:240px}
+
+.card{
+  background:rgba(0,0,0,.65);
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+button{
+  padding:14px;
+  font-size:16px;
+  border:none;
+  border-radius:10px;
+  width:100%;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.option{display:block;width:100%;margin:8px auto}
+.correct{background:#2ecc71}
+.wrong{background:#e74c3c}
+
+/* TAKIM RENKLERİ */
+.team1{color:#00cec9}
+.team2{color:#e17055}
+.team3{color:#74b9ff}
+.team4{color:#a29bfe}
+
+/* WHEEL - PROFESYONEL VE DÜZGÜN */
+.wheel-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 20px auto;
+}
+
+#wheelOuter{
+  width:100%;
+  height:100%;
+  border:18px solid #ffd700;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.9),
+              inset 0 0 25px rgba(0,0,0,0.9);
+  background: #1a1a2e;
+}
+
+#wheelInner{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  transition:transform 3.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+  position:relative;
+  background: conic-gradient(
+    #FF0000 0deg 36deg,
+    #FF4500 36deg 72deg,
+    #FFA500 72deg 108deg,
+    #FFD700 108deg 144deg,
+    #ADFF2F 144deg 180deg,
+    #32CD32 180deg 216deg,
+    #00CED1 216deg 252deg,
+    #1E90FF 252deg 288deg,
+    #4169E1 288deg 324deg,
+    #8A2BE2 324deg 360deg
+  );
+}
+
+.wheel-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+  color: white;
+  font-weight: bold;
+  font-size: 28px;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+  z-index: 2;
+  text-align: center;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pointer{
+  position:absolute;
+  top:-45px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:80px;
+  color:#ff0000;
+  text-shadow: 0 0 15px #fff, 0 0 25px #ff0000;
+  z-index: 10;
+  filter: drop-shadow(0 0 5px white);
+}
+
+.center-circle {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  background: #2c3e50;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 10px solid #ffd700;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.9);
+}
+
+/* EFFECTS */
+.confetti{
+  position:fixed;
+  width:12px;height:12px;
+  top:-10px;
+  animation:fall 2s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(720deg);opacity:0}
+}
+.shake{animation:shake .6s}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-16px)}
+  50%{transform:translateX(16px)}
+  75%{transform:translateX(-16px)}
+  100%{transform:translateX(0)}
+}
+
+.spin-btn {
+  background: linear-gradient(145deg, #ff6b6b, #ff3838);
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  padding: 16px 32px;
+  border-radius: 25px;
+  border: 4px solid #ffd700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin: 20px auto;
+  display: block;
+  width: 240px;
+  box-shadow: 0 5px 15px rgba(255, 56, 56, 0.4);
+}
+
+.spin-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 56, 56, 0.6);
+}
+
+.spin-btn:active {
+  transform: scale(0.98);
+}
+
+.spin-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  background: linear-gradient(145deg, #7f8c8d, #636e72);
+  border-color: #bdc3c7;
+}
+
+.key-hint {
+  color:#aaa;
+  font-size:14px;
+  margin-top:5px;
+}
+
+.points-display {
+  color: #ffd700;
+  font-size: 26px;
+  font-weight: bold;
+  margin: 15px 0;
+  padding: 10px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+}
+
+.wheel-line {
+  position: absolute;
+  width: 4px;
+  height: 50%;
+  background: white;
+  left: 50%;
+  top: 0;
+  transform-origin: 50% 100%;
+}
+
+/* SAYILAR İÇİN EK GÖRSELLİK */
+.number-bg {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* GERİ SAYIM ZAMANLAYICISI */
+.timer-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  margin: 15px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.timer-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00cec9, #0984e3);
+  width: 100%;
+  border-radius: 6px;
+  transition: width 1s linear;
+}
+
+.timer-pulse {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  animation: pulse 1s infinite;
+  border-radius: 0 6px 6px 0;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.3; }
+}
+
+.timer-text {
+  text-align: center;
+  font-size: 16px;
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+/* BLOKE EDİLMİŞ ÇARK */
+.disabled-wheel {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.disabled-wheel .center-circle {
+  background: #7f8c8d;
+}
+
+.waiting-message {
+  color: #ffd700;
+  font-size: 16px;
+  margin-top: 10px;
+  padding: 10px;
+  background: rgba(255, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 2px solid #ffd700;
+  animation: blink 2s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+/* ACİL DURUM UYARISI */
+.emergency-timer {
+  animation: emergencyFlash 0.5s infinite;
+}
+
+@keyframes emergencyFlash {
+  0% { color: #ff7675; }
+  50% { color: #ffffff; }
+  100% { color: #ff7675; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏰 Legendary Figure Vocabulary Wheel - 10th Grade Unit 3</h1>
+
+<!-- TAKIM AYARLARI PANELİ -->
+<div id="teamSetup" class="team-setup">
+  <h2>Takım Ayarlarını Yapın</h2>
+  
+  <div class="setup-control">
+    <label for="teamCount">Takım Sayısı (2-4 arası):</label>
+    <select id="teamCount" onchange="updateTeamInputs()">
+      <option value="2">2 Takım</option>
+      <option value="3" selected>3 Takım</option>
+      <option value="4">4 Takım</option>
+    </select>
+  </div>
+  
+  <div id="teamInputs" class="team-inputs">
+    <!-- Takım inputları buraya dinamik olarak eklenecek -->
+  </div>
+  
+  <button class="start-game-btn" onclick="startGame()">OYUNU BAŞLAT 🚀</button>
+</div>
+
+<!-- ANA OYUN ALANI -->
+<div class="main">
+
+<div class="game">
+
+<!-- GÜNCELLENMİŞ TAKIM KARTI -->
+<div class="card">
+  <h2>Current Team</h2>
+  <h3 id="turn" class="team1">Bilginler</h3>
+  <div style="margin-top: 15px; text-align: center;">
+    <span style="color: #ffd700; font-weight: bold; font-size: 20px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);">
+      🏆 10th Grade - Unit 3
+    </span>
+  </div>
+</div>
+
+<div class="card">
+<h2>Spin the Wheel</h2>
+<div id="wheelStatus" class="waiting-message" style="display:none;">⏳ Answer the current question first!</div>
+<div class="wheel-container">
+  <div class="pointer">▼</div>
+  <div id="wheelOuter">
+    <div id="wheelInner"></div>
+    <div class="center-circle">SPIN</div>
+  </div>
+</div>
+
+<button class="spin-btn" onclick="spin()" onkeydown="handleKeyPress(event)" id="spinButton">🎡 SPIN WHEEL</button>
+<div class="key-hint">Press SPACE or ENTER to spin</div>
+
+<div class="points-display" id="points"></div>
+
+<!-- Geri Sayım Timer -->
+<div id="timerSection" style="display:none;">
+  <div class="timer-container">
+    <div id="timerBar" class="timer-bar"></div>
+    <div id="timerPulse" class="timer-pulse"></div>
+  </div>
+  <div id="timerText" class="timer-text">⏰ Time Left: 15s</div>
+</div>
+
+<h3 id="word"></h3>
+<p id="question"></p>
+<div id="options"></div>
+</div>
+
+</div>
+
+<div class="score card">
+<h2>Scoreboard</h2>
+<div id="scoreboard">
+  <!-- Skor tablosu buraya dinamik olarak eklenecek -->
+</div>
+</div>
+
+</div>
+
+<script>
+// TAKIM AYARLARI SİSTEMİ
+let teams = ["Bilginler", "Bitiriciler", "Şahinler"];
+let scores = [0, 0, 0];
+let ti = 0; // Turn index
+
+// Sayfa yüklendiğinde takım inputlarını oluştur
+document.addEventListener('DOMContentLoaded', function() {
+  updateTeamInputs();
+});
+
+// Takım sayısı değiştiğinde input alanlarını güncelle
+function updateTeamInputs() {
+  const teamCount = parseInt(document.getElementById('teamCount').value);
+  const teamInputsDiv = document.getElementById('teamInputs');
+  teamInputsDiv.innerHTML = '';
+  
+  const defaultNames = ["Bilginler", "Bitiriciler", "Şahinler", "Kaşifler"];
+  
+  for (let i = 0; i < teamCount; i++) {
+    const teamInput = document.createElement('div');
+    teamInput.className = 'team-input';
+    teamInput.innerHTML = `
+      <label for="team${i+1}">Takım ${i+1} İsmi:</label>
+      <input type="text" id="team${i+1}" value="${defaultNames[i] || `Takım ${i+1}`}" maxlength="20">
+    `;
+    teamInputsDiv.appendChild(teamInput);
+  }
+}
+
+// Oyunu başlat
+function startGame() {
+  const teamCount = parseInt(document.getElementById('teamCount').value);
+  
+  // Takım isimlerini al
+  teams = [];
+  for (let i = 0; i < teamCount; i++) {
+    const teamName = document.getElementById(`team${i+1}`).value.trim();
+    if (teamName === '') {
+      alert(`Takım ${i+1} için bir isim giriniz!`);
+      return;
+    }
+    teams.push(teamName);
+  }
+  
+  // Skorları sıfırla
+  scores = new Array(teamCount).fill(0);
+  ti = 0;
+  
+  // Arayüzü güncelle
+  document.getElementById('turn').innerText = teams[0];
+  document.getElementById('turn').className = 'team1';
+  
+  // Skor tablosunu oluştur
+  updateScoreboard();
+  
+  // Ayar panelini gizle, oyun alanını göster
+  document.getElementById('teamSetup').style.display = 'none';
+  document.querySelector('.main').style.display = 'flex';
+  
+  // Ses ve çarkı başlat
+  initAudio();
+  createWheel();
+  normalizeWeights();
+  currentQuestionAnswered = true;
+  
+  // Odağı çark butonuna ver
+  document.getElementById('spinButton').focus();
+}
+
+// Skor tablosunu güncelle
+function updateScoreboard() {
+  const scoreboardDiv = document.getElementById('scoreboard');
+  scoreboardDiv.innerHTML = '';
+  
+  teams.forEach((team, index) => {
+    const teamElement = document.createElement('p');
+    teamElement.className = `team${index+1}`;
+    teamElement.innerHTML = `${team}: <span id="s${index+1}">0</span>`;
+    scoreboardDiv.appendChild(teamElement);
+  });
+}
+
+// SES SİSTEMİ
+let audioContext;
+let isSpinning = false;
+let answerSelected = false;
+let currentQuestionAnswered = true;
+let timerInterval;
+let timeLeft = 15;
+let canSpinWheel = true;
+let tickSoundInterval;
+let lastTickTime = 0;
+
+function initAudio() {
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playSpinSound() {
+  if (!audioContext) return;
+  
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(250, audioContext.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(80, audioContext.currentTime + 3.5);
+  
+  gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 3.5);
+  
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 3.5);
+}
+
+function playCorrectSound() {
+  if (!audioContext) return;
+  
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  oscillator.type = 'triangle';
+  oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+  oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+  oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+  
+  gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+  
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.5);
+}
+
+function playWrongSound() {
+  if (!audioContext) return;
+  
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  oscillator.type = 'sawtooth';
+  oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(100, audioContext.currentTime + 0.4);
+  
+  gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+  
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.4);
+}
+
+function playTimeUpSound() {
+  if (!audioContext) return;
+  
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  oscillator.type = 'square';
+  oscillator.frequency.setValueAtTime(150, audioContext.currentTime);
+  oscillator.frequency.setValueAtTime(100, audioContext.currentTime + 0.3);
+  oscillator.frequency.setValueAtTime(80, audioContext.currentTime + 0.6);
+  
+  gainNode.gain.setValueAtTime(0.4, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.8);
+  
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.8);
+}
+
+// TİK TAK SESİ (Zaman azaldıkça daha hızlı)
+function playTickSound(fast = false) {
+  if (!audioContext) return;
+  
+  const now = Date.now();
+  if (now - lastTickTime < (fast ? 200 : 500)) return; // Ses sıklığını kontrol et
+  lastTickTime = now;
+  
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  // Zaman azaldıkça ses yüksekliği artsın
+  let volume = 0.2;
+  let frequency = 800;
+  
+  if (timeLeft <= 5) {
+    volume = 0.4;
+    frequency = 1000;
+  } else if (timeLeft <= 10) {
+    volume = 0.3;
+    frequency = 900;
+  }
+  
+  oscillator.type = 'sine';
+  oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+  
+  gainNode.gain.setValueAtTime(volume, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+  
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.1);
+}
+
+// TİK TAK SESİNİ DURDUR
+function stopTickSound() {
+  lastTickTime = 0;
+}
+
+// RENKLERE ÖZEL PUAN SİSTEMİ (Düzgün Sıralı)
+const colorPoints = [
+  { color: '#FF0000', points: 1000, name: 'Kırmızı', position: 0 },
+  { color: '#FF4500', points: 900, name: 'Turuncu', position: 1 },
+  { color: '#FFA500', points: 800, name: 'Turuncu-Sarı', position: 2 },
+  { color: '#FFD700', points: 700, name: 'Altın Sarısı', position: 3 },
+  { color: '#ADFF2F', points: 600, name: 'Yeşil Sarı', position: 4 },
+  { color: '#32CD32', points: 500, name: 'Limon Yeşili', position: 5 },
+  { color: '#00CED1', points: 400, name: 'Turkuaz', position: 6 },
+  { color: '#1E90FF', points: 300, name: 'Mavi', position: 7 },
+  { color: '#4169E1', points: 200, name: 'Kraliyet Mavisi', position: 8 },
+  { color: '#8A2BE2', points: 100, name: 'Mor', position: 9 }
+];
+
+// ÇARK OLUŞTUR - DÜZGÜN VE NET SAYILAR
+function createWheel() {
+  const wheelInner = document.getElementById('wheelInner');
+  wheelInner.innerHTML = '';
+  
+  const totalSectors = colorPoints.length;
+  const anglePerSector = 360 / totalSectors;
+  
+  // Dilim çizgileri ekle
+  for (let i = 0; i < totalSectors; i++) {
+    const line = document.createElement('div');
+    line.className = 'wheel-line';
+    line.style.transform = `rotate(${i * anglePerSector}deg)`;
+    wheelInner.appendChild(line);
+  }
+  
+  // Her dilime net sayılar ekle
+  colorPoints.forEach((item, index) => {
+    // Sayıyı ekle (trigonometri ile doğru pozisyon)
+    const label = document.createElement('div');
+    label.className = 'wheel-label';
+    
+    // Sayıyı koyu arka plan üzerine yerleştir
+    const numberBg = document.createElement('div');
+    numberBg.className = 'number-bg';
+    
+    // Sayı metni
+    const numberText = document.createElement('div');
+    numberText.textContent = item.points;
+    numberText.style.color = 'white';
+    numberText.style.fontWeight = 'bold';
+    numberText.style.fontSize = '24px';
+    
+    numberBg.appendChild(numberText);
+    label.appendChild(numberBg);
+    
+    // Doğru pozisyon hesapla
+    const rad = (index * anglePerSector + anglePerSector/2 - 90) * Math.PI / 180;
+    const radius = 155; // Merkezden uzaklık
+    const x = Math.cos(rad) * radius;
+    const y = Math.sin(rad) * radius;
+    
+    // Pozisyonlandır ve döndür
+    label.style.transform = `translate(${x}px, ${y}px) rotate(${index * anglePerSector + anglePerSector/2}deg)`;
+    
+    wheelInner.appendChild(label);
+  });
+}
+
+// Çark döndüğünde hangi renge denk geldiğini hesapla
+function calculatePointsFromRotation(rotation) {
+  const normalizedRotation = rotation % 360;
+  const totalSectors = colorPoints.length;
+  const sectorAngle = 360 / totalSectors;
+  
+  // Pointer'ın hangi dilimi gösterdiğini hesapla
+  const pointerAngle = (360 - normalizedRotation) % 360;
+  const sectorIndex = Math.floor(pointerAngle / sectorAngle) % totalSectors;
+  
+  return colorPoints[sectorIndex];
+}
+
+// TUŞ KONTROLÜ
+function handleKeyPress(event) {
+  if ((event.code === 'Space' || event.code === 'Enter') && !isSpinning && canSpinWheel) {
+    event.preventDefault();
+    spin();
+  }
+}
+
+// DATA
+let rotation=0;
+let currentPoints=0;
+
+// GÜNCELLENMİŞ SORULAR - YANILTICI SEÇENEKLERLE
+let questions = [
+  {
+    w: "battlefield",
+    q: "What does 'battlefield' mean?",
+    o: [
+      "A place where soldiers fight in a war",
+      "A sports field for competitions",
+      "An area for military training exercises",
+      "A historical site with monuments"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "bayonet",
+    q: "What is a 'bayonet'?",
+    o: [
+      "A blade that can be attached to a rifle",
+      "A small knife used for cooking",
+      "A ceremonial sword for officers",
+      "A tool for cutting ropes on ships"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "cannon",
+    q: "What does 'cannon' mean?",
+    o: [
+      "A large, heavy gun that fires explosive shells",
+      "A loud noise like thunder",
+      "A type of military vehicle",
+      "A small handgun for personal defense"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "capture",
+    q: "What does 'capture' mean?",
+    o: [
+      "To take someone as a prisoner during war",
+      "To take a photograph of something",
+      "To write down important information",
+      "To win a game or competition"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "compliment",
+    q: "What is a 'compliment'?",
+    o: [
+      "A polite expression of praise or admiration",
+      "A gift given to show appreciation",
+      "A formal invitation to an event",
+      "A suggestion for improvement"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "dip",
+    q: "What does 'dip' mean?",
+    o: [
+      "To lower something briefly into a liquid",
+      "To fall suddenly from a high position",
+      "To swim underwater for a short time",
+      "To decrease in amount or value"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "fort",
+    q: "What is a 'fort'?",
+    o: [
+      "A military building strengthened against attack",
+      "A large, comfortable house in the countryside",
+      "A temporary shelter for camping",
+      "A government building for offices"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "knight",
+    q: "What does 'knight' mean?",
+    o: [
+      "A man awarded honor for military service in medieval times",
+      "A soldier in a modern army",
+      "A person who fights for justice like in stories",
+      "A royal servant in a palace"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "martyr",
+    q: "What is a 'martyr'?",
+    o: [
+      "Someone who suffers or dies for their religious beliefs",
+      "A person who tells stories about the past",
+      "A hero in a book or movie",
+      "Someone who teaches others about their faith"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "mighty",
+    q: "What does 'mighty' mean?",
+    o: [
+      "Having great power or strength",
+      "Being very large in physical size",
+      "Having high social status or rank",
+      "Being very famous or well-known"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "port",
+    q: "What is a 'port'?",
+    o: [
+      "A town or city with a harbor for ships to load/unload",
+      "A type of sweet wine from Portugal",
+      "The left side of a ship when facing forward",
+      "A connection for devices on a computer"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "reputation",
+    q: "What does 'reputation' mean?",
+    o: [
+      "The opinion that people have about someone's character",
+      "A person's list of achievements and awards",
+      "The way someone presents themselves to others",
+      "A company's financial success record"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "revenge",
+    q: "What does 'revenge' mean?",
+    o: [
+      "Action taken to harm someone who has harmed you",
+      "A legal punishment for a crime",
+      "A competition to prove who is better",
+      "A way to get back something that was stolen"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "shabby",
+    q: "What does 'shabby' mean?",
+    o: [
+      "In poor condition from long use or lack of care",
+      "Dirty and in need of cleaning",
+      "Old-fashioned and not stylish",
+      "Cheaply made with low-quality materials"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "shell",
+    q: "What is a 'shell'?",
+    o: [
+      "The hard protective outer case of some animals",
+      "An empty container that held something",
+      "A small, simple house or shelter",
+      "The outer structure of a building"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "sword",
+    q: "What does 'sword' mean?",
+    o: [
+      "A weapon with a long metal blade and a handle",
+      "A sharp tool used for cutting food",
+      "A ceremonial object used in rituals",
+      "A symbol of authority or power"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  },
+  {
+    w: "wrestler",
+    q: "What is a 'wrestler'?",
+    o: [
+      "An athlete who fights by grappling with an opponent",
+      "A person who exercises with heavy weights",
+      "A fighter who uses punches and kicks",
+      "A competitor in martial arts tournaments"
+    ],
+    weight: 1.0,
+    lastCorrectPosition: -1
+  }
+];
+
+// AĞIRLIKLI SORU SEÇİM SİSTEMİ
+function selectWeightedQuestion() {
+  let totalWeight = 0;
+  questions.forEach(q => {
+    totalWeight += q.weight;
+  });
+  
+  let random = Math.random() * totalWeight;
+  let currentWeight = 0;
+  
+  for (let i = 0; i < questions.length; i++) {
+    currentWeight += questions[i].weight;
+    if (random < currentWeight) {
+      return i;
+    }
+  }
+  
+  return 0;
+}
+
+// SORU AĞIRLIKLARINI GÜNCELLE
+function updateQuestionWeights(selectedIndex) {
+  questions[selectedIndex].weight *= 0.02;
+  
+  if (questions[selectedIndex].weight < 0.01) {
+    questions[selectedIndex].weight = 0.01;
+  }
+  
+  questions.forEach((q, index) => {
+    if (index !== selectedIndex) {
+      q.weight = 0.15;
+    }
+  });
+  
+  normalizeWeights();
+}
+
+// AĞIRLIKLARI NORMALİZE ET
+function normalizeWeights() {
+  let totalWeight = questions.reduce((sum, q) => sum + q.weight, 0);
+  
+  if (totalWeight <= 0) {
+    questions.forEach(q => q.weight = 1 / questions.length);
+    return;
+  }
+  
+  questions.forEach(q => {
+    q.weight = q.weight / totalWeight;
+  });
+}
+
+// DOĞRU CEVAP POZİSYONUNU DEĞİŞTİR
+function getRandomCorrectPosition(excludePosition) {
+  let availablePositions = [0, 1, 2, 3];
+  
+  if (excludePosition !== -1 && excludePosition < 4) {
+    availablePositions = availablePositions.filter(pos => pos !== excludePosition);
+  }
+  
+  const randomIndex = Math.floor(Math.random() * availablePositions.length);
+  return availablePositions[randomIndex];
+}
+
+// SEÇENEKLERİ HAZIRLA
+function prepareOptions(question) {
+  const correctPosition = getRandomCorrectPosition(question.lastCorrectPosition);
+  question.lastCorrectPosition = correctPosition;
+  
+  const options = [...question.o];
+  const correctAnswer = options[0];
+  
+  const shuffledOptions = [];
+  let correctIndex = -1;
+  
+  const wrongOptions = options.slice(1);
+  for (let i = 0; i < 4; i++) {
+    if (i === correctPosition) {
+      shuffledOptions[i] = correctAnswer;
+      correctIndex = i;
+    } else {
+      const randomIndex = Math.floor(Math.random() * wrongOptions.length);
+      shuffledOptions[i] = wrongOptions[randomIndex];
+      wrongOptions.splice(randomIndex, 1);
+    }
+  }
+  
+  return {
+    options: shuffledOptions,
+    correctIndex: correctIndex
+  };
+}
+
+// GERİ SAYIM ZAMANLAYICISINI BAŞLAT
+function startTimer() {
+  // Timer bölümünü göster
+  document.getElementById('timerSection').style.display = 'block';
+  
+  timeLeft = 15;
+  updateTimerDisplay();
+  
+  // Timer'ı temizle (varsa)
+  if (timerInterval) {
+    clearInterval(timerInterval);
+  }
+  
+  // Tik tak sesini başlat
+  stopTickSound();
+  
+  // Yeni timer başlat
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    
+    // Tik tak sesi çal (zaman azaldıkça daha hızlı)
+    if (timeLeft > 0) {
+      playTickSound(timeLeft <= 5);
+    }
+    
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      stopTickSound();
+      timeUp();
+    }
+  }, 1000);
+}
+
+// GERİ SAYIMI DURDUR
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  stopTickSound();
+  document.getElementById('timerSection').style.display = 'none';
+}
+
+// ZAMANLAYICI GÖSTERİMİNİ GÜNCELLE
+function updateTimerDisplay() {
+  const timerBar = document.getElementById('timerBar');
+  const timerText = document.getElementById('timerText');
+  const timerPulse = document.getElementById('timerPulse');
+  
+  // Yüzde hesapla
+  const percentage = (timeLeft / 15) * 100;
+  
+  // Renk ve animasyon değiştir
+  let color, pulseColor;
+  if (timeLeft > 10) {
+    color = '#00cec9'; // Turkuaz
+    pulseColor = 'rgba(0, 206, 201, 0.3)';
+    timerText.classList.remove('emergency-timer');
+  } else if (timeLeft > 5) {
+    color = '#f39c12'; // Turuncu
+    pulseColor = 'rgba(243, 156, 18, 0.3)';
+    timerText.classList.remove('emergency-timer');
+  } else {
+    color = '#e74c3c'; // Kırmızı
+    pulseColor = 'rgba(231, 76, 60, 0.5)';
+    timerText.classList.add('emergency-timer');
+    
+    // Son 5 saniyede daha hızlı pulse animasyonu
+    timerPulse.style.animation = 'pulse 0.5s infinite';
+  }
+  
+  timerBar.style.width = percentage + '%';
+  timerBar.style.background = color;
+  timerPulse.style.background = pulseColor;
+  
+  // Emoji ekle (zaman azaldıkça)
+  let emoji = '⏰';
+  if (timeLeft <= 5) emoji = '🚨';
+  else if (timeLeft <= 10) emoji = '⚠️';
+  
+  timerText.innerHTML = `${emoji} Time Left: <span style="color:${color}">${timeLeft}s</span>`;
+}
+
+// ZAMAN DOLDUĞUNDA
+function timeUp() {
+  if (!answerSelected) {
+    playTimeUpSound();
+    
+    // Tüm seçenekleri devre dışı bırak
+    disableOptions();
+    
+    // Zaman doldu mesajı göster
+    const optionsDiv = document.getElementById('options');
+    const timeUpMessage = document.createElement('div');
+    timeUpMessage.style.color = '#e74c3c';
+    timeUpMessage.style.fontWeight = 'bold';
+    timeUpMessage.style.marginTop = '10px';
+    timeUpMessage.style.padding = '10px';
+    timeUpMessage.style.background = 'rgba(231, 76, 60, 0.3)';
+    timeUpMessage.style.borderRadius = '8px';
+    timeUpMessage.style.border = '2px solid #e74c3c';
+    timeUpMessage.innerHTML = '⏰ <strong>TIME UP!</strong> No answer selected. -' + Math.floor(currentPoints/3) + ' points';
+    optionsDiv.appendChild(timeUpMessage);
+    
+    // Puan düşür (zamana karşı cevap verilmedi)
+    scores[ti] -= Math.floor(currentPoints/3);
+    updateScores();
+    
+    // 2 saniye sonra diğer takıma geç
+    setTimeout(() => {
+      nextTeam();
+      currentQuestionAnswered = true;
+      canSpinWheel = true;
+      document.getElementById('spinButton').disabled = false;
+      document.getElementById('wheelStatus').style.display = 'none';
+      stopTimer();
+    }, 2000);
+  }
+}
+
+// CONFETTI
+function confetti(n){
+ for(let i=0;i<n;i++){
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),2000);
+ }
+}
+
+// CEVAP SEÇİMİ KONTROLÜ
+function disableOptions() {
+  const options = document.querySelectorAll('#options button');
+  options.forEach(btn => {
+    btn.disabled = true;
+    btn.style.opacity = '0.6';
+    btn.style.cursor = 'not-allowed';
+  });
+}
+
+// SPIN FONKSİYONU - GÜNCELLENDİ (SORU CEVAPLANMADAN ÇARK DÖNDÜRÜLEMEZ)
+function spin(){
+  if (isSpinning) return;
+  
+  // Aktif bir soru varsa çark döndürülemez
+  if (!currentQuestionAnswered) {
+    document.getElementById('wheelStatus').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('wheelStatus').style.display = 'none';
+    }, 3000);
+    return;
+  }
+  
+  isSpinning = true;
+  answerSelected = false;
+  currentQuestionAnswered = false; // Yeni soru başladı
+  canSpinWheel = false; // Soru cevaplanana kadar çark döndürülemez
+  
+  const spinButton = document.getElementById('spinButton');
+  spinButton.disabled = true;
+  spinButton.textContent = 'SPINNING...';
+  
+  document.getElementById("points").innerText="";
+  document.getElementById("word").innerText="";
+  document.getElementById("question").innerText="";
+  document.getElementById("options").innerHTML="";
+  stopTimer(); // Önceki timer'ı temizle
+
+  playSpinSound();
+
+  const randomIndex = Math.floor(Math.random() * colorPoints.length);
+  const selectedColor = colorPoints[randomIndex];
+  
+  const totalSectors = colorPoints.length;
+  const sectorAngle = 360 / totalSectors;
+  const targetAngle = randomIndex * sectorAngle + sectorAngle/2;
+  
+  rotation += 1080 + targetAngle;
+  
+  document.getElementById("wheelInner").style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    const result = calculatePointsFromRotation(rotation);
+    currentPoints = result.points;
+    
+    document.getElementById("points").innerHTML = 
+      `<div style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+         <span style="font-size: 40px; color:${result.color}">●</span>
+         <strong style="font-size: 36px;">${currentPoints} POINTS</strong>
+         <span style="font-size: 40px; color:${result.color}">●</span>
+       </div>`;
+    
+    const questionIndex = selectWeightedQuestion();
+    const selectedQuestion = questions[questionIndex];
+    
+    const prepared = prepareOptions(selectedQuestion);
+    
+    document.getElementById("word").innerText = "Word: " + selectedQuestion.w;
+    document.getElementById("question").innerText = selectedQuestion.q;
+    
+    const box = document.getElementById("options");
+    prepared.options.forEach((optionText, index) => {
+      const b = document.createElement("button");
+      b.className = "option";
+      b.innerText = optionText;
+      b.onclick = function() {
+        if (!answerSelected) {
+          answerSelected = true;
+          stopTimer(); // Cevap verildi, timer'ı durdur
+          answer(this, index === prepared.correctIndex, questionIndex);
+        }
+      };
+      box.appendChild(b);
+    });
+    
+    updateQuestionWeights(questionIndex);
+    
+    isSpinning = false;
+    spinButton.disabled = false;
+    spinButton.textContent = '🎡 SPIN WHEEL';
+    
+    // 15 saniyelik timer'ı başlat (tik tak sesli)
+    startTimer();
+    
+  }, 3500);
+}
+
+// CEVAP KONTROL FONKSİYONU
+function answer(btn, ok, questionIndex){
+  disableOptions();
+  
+  if(ok){
+    playCorrectSound();
+    btn.classList.add("correct");
+    scores[ti] += currentPoints;
+    
+    const colorIndex = colorPoints.findIndex(item => item.points === currentPoints);
+    if (colorIndex !== -1) {
+      confettiColor(colorPoints[colorIndex].color, 120);
+    } else {
+      confetti(120);
+    }
+  } else {
+    playWrongSound();
+    btn.classList.add("wrong");
+    scores[ti] -= Math.floor(currentPoints/2);
+    document.body.classList.add("shake");
+    setTimeout(() => document.body.classList.remove("shake"), 600);
+  }
+  
+  updateScores();
+  
+  // 2 saniye sonra diğer takıma geç ve çarkı aktif et
+  setTimeout(() => {
+    nextTeam();
+    currentQuestionAnswered = true; // Soru cevaplandı
+    canSpinWheel = true; // Çark tekrar döndürülebilir
+    document.getElementById('spinButton').disabled = false;
+  }, 2000);
+}
+
+// RENGE ÖZEL CONFETTI
+function confettiColor(color, n){
+ for(let i=0;i<n;i++){
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"vw";
+  c.style.background = color;
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),2000);
+ }
+}
+
+function nextTeam(){
+  ti = (ti + 1) % teams.length;
+  const turnElement = document.getElementById("turn");
+  turnElement.innerText = teams[ti];
+  turnElement.className = `team${(ti % 4) + 1}`; // 4 renk döngüsü
+}
+
+function updateScores(){
+  // Tüm takımların skorlarını güncelle
+  for (let i = 0; i < teams.length; i++) {
+    const scoreElement = document.getElementById(`s${i+1}`);
+    if (scoreElement) {
+      scoreElement.innerText = scores[i];
+    }
+  }
+}
+
+// SAYFA YÜKLENDİĞİNDE
+document.addEventListener('DOMContentLoaded', function() {
+  // Takım ayarlarını göster
+  document.getElementById('teamSetup').style.display = 'block';
+  
+  // Tuş dinleyicisini ekle
+  document.addEventListener('keydown', handleKeyPress);
+});
+</script>
+</body>
+</html>
